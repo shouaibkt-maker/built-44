@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUILT 4/4 — Full Week Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#080808;color:#f5f0e8;font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-thumb{background:#b8922e;}
+
+/* COVER */
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:60px 24px;position:relative;overflow:hidden;background:#080808;}
+.cover::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 60%,rgba(184,146,46,.13) 0%,transparent 65%);}
+.cover-handle{position:relative;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;
+  text-transform:uppercase;color:#b8922e;margin-bottom:32px;border:1px solid rgba(184,146,46,.35);padding:7px 22px;}
+.cover-wod{position:relative;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:6px;
+  text-transform:uppercase;color:rgba(245,240,232,.2);margin-bottom:8px;}
+.cover-title{position:relative;font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,22vw,200px);
+  line-height:.82;color:#f5f0e8;letter-spacing:-3px;}
+.cover-title em{font-style:normal;display:block;font-size:.35em;color:#b8922e;letter-spacing:8px;}
+.cover-sub{position:relative;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:rgba(245,240,232,.3);margin-top:24px;margin-bottom:48px;}
+.cover-stats{position:relative;display:flex;gap:48px;justify-content:center;flex-wrap:wrap;}
+.cs{text-align:center;}
+.csn{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:#b8922e;}
+.csl{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(245,240,232,.22);margin-top:4px;}
+.cover-creed{position:relative;margin-top:48px;display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.creed-word{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:4px;text-transform:uppercase;color:rgba(184,146,46,.55);}
+.creed-dot{color:rgba(184,146,46,.25);}
+
+/* DIVIDERS */
+.divider{height:1px;background:linear-gradient(90deg,transparent,#b8922e,transparent);}
+.divider-rest{height:1px;background:linear-gradient(90deg,transparent,#2a9d8f,transparent);}
+
+/* OVERVIEW */
+.overview{background:#0a0a0a;padding:80px 24px;text-align:center;}
+.ov-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:#b8922e;margin-bottom:12px;}
+.ov-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,9vw,96px);line-height:.88;
+  color:#f5f0e8;letter-spacing:-2px;margin-bottom:40px;}
+
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:0;max-width:960px;margin:0 auto 56px;
+  border:1px solid rgba(184,146,46,.15);}
+.wday{padding:18px 10px;text-align:center;border-right:1px solid rgba(184,146,46,.08);}
+.wday:last-child{border-right:none;}
+.wday-n{font-family:'Space Mono',monospace;font-size:6px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(245,240,232,.2);margin-bottom:10px;}
+.wday-tag{font-family:'Bebas Neue',sans-serif;font-size:17px;line-height:1.1;color:#b8922e;}
+.wday-rest-tag{font-family:'Bebas Neue',sans-serif;font-size:17px;line-height:1.1;color:#2a9d8f;}
+.wday-off{font-family:'Bebas Neue',sans-serif;font-size:17px;line-height:1.1;color:rgba(245,240,232,.12);}
+
+.prog-wrap{overflow-x:auto;margin-bottom:0;}
+.prog-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;}
+.prog-table th{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(245,240,232,.2);padding:12px 16px;text-align:left;border-bottom:1px solid rgba(184,146,46,.1);}
+.prog-table td{padding:13px 16px;font-size:12px;border-bottom:1px solid rgba(245,240,232,.04);color:rgba(245,240,232,.5);}
+.prog-table td:first-child{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#b8922e;}
+.prog-table td:last-child{font-family:'Space Mono',monospace;font-size:9px;color:rgba(184,146,46,.6);}
+.prog-table tr:last-child td{border-bottom:none;}
+
+/* WOD CARD */
+.wod-section{background:#060606;}
+.wod-card{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:80px 24px;max-width:680px;margin:0 auto;position:relative;}
+.wod-day-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:rgba(184,146,46,.55);margin-bottom:6px;}
+.wod-seq{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(245,240,232,.18);margin-bottom:8px;}
+.wod-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,18vw,160px);line-height:.82;
+  color:#f5f0e8;letter-spacing:-3px;margin-bottom:6px;}
+.wod-name em{font-style:normal;color:#b8922e;}
+.wod-theme{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(184,146,46,.45);margin-bottom:24px;}
+
+.for-time{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:5px;text-transform:uppercase;
+  color:#b8922e;margin-bottom:16px;border-left:2px solid #b8922e;padding-left:12px;}
+
+.ex-list{list-style:none;display:flex;flex-direction:column;gap:0;}
+.ex-item{display:flex;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid rgba(245,240,232,.04);}
+.ex-item:last-child{border-bottom:none;}
+.ex-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,9vw,72px);line-height:.9;
+  color:#f5f0e8;min-width:90px;text-align:right;}
+.ex-num.gold{color:#b8922e;}
+.ex-info{display:flex;flex-direction:column;gap:3px;}
+.ex-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,4vw,34px);line-height:1;color:#f5f0e8;letter-spacing:1px;}
+.ex-note{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.2);}
+.divider-line{width:100%;height:1px;background:rgba(184,146,46,.2);margin:2px 0;}
+
+.goal-box{margin-top:28px;border:1px solid rgba(184,146,46,.25);padding:20px 24px;background:rgba(184,146,46,.04);}
+.goal-top{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(184,146,46,.55);margin-bottom:10px;}
+.goal-main{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,48px);color:#b8922e;line-height:1;}
+.goal-sub{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:rgba(245,240,232,.3);margin-top:6px;}
+
+.wod-creed{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;}
+.wod-creed span{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(184,146,46,.35);}
+
+.card-divider{height:1px;background:rgba(184,146,46,.1);max-width:680px;margin:0 auto;}
+
+/* ACTIVE REST CARD */
+.rest-section{background:#080808;}
+.rest-card{padding:80px 24px;max-width:680px;margin:0 auto;}
+.rest-day-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:rgba(42,157,143,.7);margin-bottom:6px;}
+.rest-seq{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(245,240,232,.15);margin-bottom:8px;}
+.rest-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,15vw,130px);line-height:.82;
+  color:#f5f0e8;letter-spacing:-2px;margin-bottom:6px;}
+.rest-name em{font-style:normal;color:#2a9d8f;}
+.rest-theme{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(42,157,143,.45);margin-bottom:24px;}
+.rest-dur{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:5px;text-transform:uppercase;
+  color:#2a9d8f;margin-bottom:20px;border-left:2px solid #2a9d8f;padding-left:12px;}
+
+/* REST BLOCKS */
+.rest-block{margin-bottom:20px;}
+.rb-label{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(42,157,143,.6);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(42,157,143,.1);}
+.rx-list{list-style:none;display:flex;flex-direction:column;gap:0;}
+.rx-item{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid rgba(245,240,232,.03);}
+.rx-item:last-child{border-bottom:none;}
+.rx-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,6vw,46px);line-height:.9;
+  color:rgba(42,157,143,.6);min-width:70px;text-align:right;}
+.rx-info{display:flex;flex-direction:column;gap:3px;}
+.rx-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,3.5vw,28px);line-height:1;color:#f5f0e8;letter-spacing:1px;}
+.rx-note{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,232,.2);}
+
+/* KEGEL PROTOCOL BOX */
+.kegel-box{background:rgba(42,157,143,.04);border:1px solid rgba(42,157,143,.18);padding:20px 22px;margin-bottom:16px;}
+.kegel-ttl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:#2a9d8f;margin-bottom:14px;}
+.kegel-set{display:flex;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid rgba(42,157,143,.07);}
+.kegel-set:last-child{border-bottom:none;}
+.ks-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:rgba(42,157,143,.5);min-width:28px;line-height:1;}
+.ks-info{}
+.ks-name{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1;color:#f5f0e8;margin-bottom:4px;}
+.ks-note{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:rgba(245,240,232,.22);}
+.ks-sets{font-family:'Space Mono',monospace;font-size:9px;color:#2a9d8f;margin-top:4px;}
+
+/* STEPS BOX */
+.steps-box{background:rgba(42,157,143,.05);border:1px solid rgba(42,157,143,.2);padding:20px 22px;margin-bottom:16px;
+  display:flex;align-items:center;gap:20px;}
+.steps-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,12vw,96px);line-height:.85;color:#2a9d8f;white-space:nowrap;}
+.steps-info{}
+.steps-label{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(42,157,143,.6);margin-bottom:6px;}
+.steps-desc{font-size:12px;color:rgba(245,240,232,.4);line-height:1.6;}
+
+/* STRETCH BOX */
+.stretch-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:0;}
+.stretch-item{padding:12px 14px;background:rgba(42,157,143,.04);border:1px solid rgba(42,157,143,.1);}
+.si-name{font-family:'Bebas Neue',sans-serif;font-size:17px;line-height:1;color:#f5f0e8;margin-bottom:4px;}
+.si-note{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:rgba(42,157,143,.6);}
+
+.rest-goal-box{margin-top:24px;border:1px solid rgba(42,157,143,.2);padding:16px 20px;background:rgba(42,157,143,.03);}
+.rest-goal-top{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(42,157,143,.55);margin-bottom:8px;}
+.rest-goal-main{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,4vw,40px);color:#2a9d8f;line-height:1;}
+.rest-goal-sub{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:rgba(245,240,232,.25);margin-top:6px;}
+
+.rest-creed{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;}
+.rest-creed span{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(42,157,143,.3);}
+
+.rest-divider{height:1px;background:rgba(42,157,143,.1);max-width:680px;margin:0 auto;}
+
+/* RULES */
+.rules{background:#080808;padding:80px 24px;}
+.rules-inner{max-width:680px;margin:0 auto;}
+.rules-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:#b8922e;margin-bottom:24px;}
+.rule-item{padding:16px 0;border-bottom:1px solid rgba(245,240,232,.04);display:flex;gap:18px;align-items:flex-start;}
+.rule-item:last-child{border-bottom:none;}
+.rule-n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:rgba(184,146,46,.25);min-width:28px;line-height:1;}
+.rule-txt{font-size:12px;color:rgba(245,240,232,.4);line-height:1.7;}
+.rule-txt strong{color:rgba(184,146,46,.75);font-weight:500;}
+
+footer{padding:32px 24px;text-align:center;border-top:1px solid rgba(184,146,46,.08);}
+footer p{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:rgba(245,240,232,.1);}
+footer span{color:#b8922e;}
+
+@media(max-width:680px){
+  .cover{padding:48px 16px;}
+  .cover-title{font-size:clamp(70px,22vw,130px);}
+  .cover-stats{gap:24px;}
+  .csn{font-size:40px;}
+  .week-grid{grid-template-columns:repeat(4,1fr);}
+  .wday:nth-child(n+5){border-top:1px solid rgba(184,146,46,.08);}
+  .overview{padding:60px 16px;}
+  .wod-card,.rest-card{padding:60px 16px;min-height:auto;}
+  .wod-name{font-size:clamp(60px,17vw,100px);}
+  .rest-name{font-size:clamp(50px,14vw,90px);}
+  .ex-num{font-size:clamp(34px,9vw,56px);min-width:72px;}
+  .ex-name{font-size:clamp(19px,4vw,28px);}
+  .rx-num{font-size:clamp(24px,6vw,38px);min-width:60px;}
+  .rx-name{font-size:clamp(16px,3.5vw,24px);}
+  .steps-box{flex-direction:column;gap:12px;}
+  .steps-big{font-size:clamp(48px,14vw,80px);}
+  .stretch-grid{grid-template-columns:1fr;}
+  .kegel-set{gap:10px;}
+  .ks-name{font-size:19px;}
+  .rules{padding:60px 16px;}
+  .rule-txt{font-size:11px;}
+  .prog-table th,.prog-table td{padding:10px 10px;font-size:11px;}
+}
+@media(max-width:380px){
+  .cover-title{font-size:65px;}
+  .wod-name{font-size:56px;}
+  .rest-name{font-size:48px;}
+  .week-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<section class="cover">
+  <div class="cover-handle">Goats Team · 7-Day Full Week Program</div>
+  <div class="cover-wod">WOD Program</div>
+  <h1 class="cover-title">BUILT<em>4 / 4</em></h1>
+  <div class="cover-sub">4 WOD Days · 3 Active Recovery Days · 4 Weeks · No Excuses</div>
+  <div class="cover-stats">
+    <div class="cs"><div class="csn">4</div><div class="csl">WOD Days</div></div>
+    <div class="cs"><div class="csn">3</div><div class="csl">Recovery</div></div>
+    <div class="cs"><div class="csn">4</div><div class="csl">Weeks</div></div>
+    <div class="cs"><div class="csn">∞</div><div class="csl">Mental</div></div>
+  </div>
+  <div class="cover-creed">
+    <span class="creed-word">DISCIPLINE</span>
+    <span class="creed-dot">·</span>
+    <span class="creed-word">ENDURANCE</span>
+    <span class="creed-dot">·</span>
+    <span class="creed-word">STRENGTH</span>
+    <span class="creed-dot">·</span>
+    <span class="creed-word">MENTAL</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== OVERVIEW ===== -->
+<section class="overview">
+  <div class="ov-label">Weekly Structure</div>
+  <h2 class="ov-title">FULL<br>WEEK</h2>
+
+  <div class="week-grid">
+    <div class="wday"><div class="wday-n">Mon</div><div class="wday-tag">FORCE</div></div>
+    <div class="wday"><div class="wday-n">Tue</div><div class="wday-rest-tag">RECOVER</div></div>
+    <div class="wday"><div class="wday-n">Wed</div><div class="wday-tag">BURN</div></div>
+    <div class="wday"><div class="wday-n">Thu</div><div class="wday-rest-tag">RECHARGE</div></div>
+    <div class="wday"><div class="wday-n">Fri</div><div class="wday-tag">LONG</div></div>
+    <div class="wday"><div class="wday-n">Sat</div><div class="wday-rest-tag">MOVE</div></div>
+    <div class="wday"><div class="wday-n">Sun</div><div class="wday-tag">MENTAL</div></div>
+  </div>
+
+  <div class="ov-label" style="margin-bottom:16px;">4-Week Progression</div>
+  <div class="prog-wrap">
+    <table class="prog-table">
+      <thead>
+        <tr><th>Week</th><th>Focus</th><th>Volume</th><th>Intensity</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>W1</td><td>Base — Find your pace, log your times</td><td>Standard reps below</td><td>PACE</td></tr>
+        <tr><td>W2</td><td>Build — Add volume, cut rest time</td><td>+10 reps every exercise</td><td>PUSH</td></tr>
+        <tr><td>W3</td><td>Peak — Beat your W1 times with W1 reps</td><td>W1 reps · –5 min target</td><td>RACE</td></tr>
+        <tr><td>W4</td><td>Max Effort — Everything. All-out.</td><td>W2 reps · no time cap</td><td>DESTROY</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== WOD 1 — FORCE (MONDAY) ===== -->
+<section class="wod-section">
+  <div class="wod-card">
+    <div class="wod-day-tag">Monday</div>
+    <div class="wod-seq">WOD 01 / 04</div>
+    <div class="wod-name">FORCE<em>.</em></div>
+    <div class="wod-theme">Upper Body · Pull · Push · Run</div>
+    <div class="for-time">FOR TIME</div>
+    <ul class="ex-list">
+      <li class="ex-item"><div class="ex-num">40</div><div class="ex-info"><div class="ex-name">PULL-UPS</div><div class="ex-note">Chin over bar · Full hang at bottom</div></div></li>
+      <li class="ex-item"><div class="ex-num">40</div><div class="ex-info"><div class="ex-name">DIPS</div><div class="ex-note">Elbows back · Full range · Chest forward</div></div></li>
+      <li class="ex-item"><div class="ex-num">40</div><div class="ex-info"><div class="ex-name">PUSH-UPS</div><div class="ex-note">Chest to floor · Body straight · Controlled</div></div></li>
+      <li class="ex-item"><div class="ex-num">40</div><div class="ex-info"><div class="ex-name">BURPEES</div><div class="ex-note">Full jump at top · No half reps</div></div></li>
+      <li class="ex-item"><div class="divider-line"></div></li>
+      <li class="ex-item"><div class="ex-num gold">4 KM</div><div class="ex-info"><div class="ex-name">RUN</div><div class="ex-note">Steady pace · No walking</div></div></li>
+    </ul>
+    <div class="goal-box">
+      <div class="goal-top">Time Target</div>
+      <div class="goal-main">UNDER 45 MIN</div>
+      <div class="goal-sub">W2: under 40 min · W4: under 35 min · Beat yourself every week</div>
+    </div>
+    <div class="wod-creed"><span>DISCIPLINE</span><span>·</span><span>STRENGTH</span><span>·</span><span>ENDURANCE</span></div>
+  </div>
+</section>
+
+<div class="divider-rest"></div>
+
+<!-- ===== ACTIVE REST 1 — RECOVER (TUESDAY) ===== -->
+<section class="rest-section">
+  <div class="rest-card">
+    <div class="rest-day-tag">Tuesday</div>
+    <div class="rest-seq">Active Recovery 01 / 03</div>
+    <div class="rest-name">RECOVER<em>.</em></div>
+    <div class="rest-theme">Full Body Mobility · Stretching · 25–30 Min</div>
+    <div class="rest-dur">HOLD · BREATHE · RELEASE</div>
+
+    <div class="rest-block">
+      <div class="rb-label">Foam Roll First — 5 Min</div>
+      <ul class="rx-list">
+        <li class="rx-item"><div class="rx-num">60s</div><div class="rx-info"><div class="rx-name">QUADS</div><div class="rx-note">Slow rolls · Stop on tight spots · Breathe into it</div></div></li>
+        <li class="rx-item"><div class="rx-num">60s</div><div class="rx-info"><div class="rx-name">UPPER BACK</div><div class="rx-note">T-spine extension · Arms crossed · Open the chest</div></div></li>
+        <li class="rx-item"><div class="rx-num">60s</div><div class="rx-info"><div class="rx-name">LATS & GLUTES</div><div class="rx-note">Target the outer hip · Adjust pressure with bodyweight</div></div></li>
+      </ul>
+    </div>
+
+    <div class="rest-block">
+      <div class="rb-label">Mobility Flow — 20 Min · Hold Each Position</div>
+      <ul class="rx-list">
+        <li class="rx-item"><div class="rx-num">90s</div><div class="rx-info"><div class="rx-name">HIP FLEXOR STRETCH</div><div class="rx-note">Each side · Kneeling lunge position · Squeeze glute of rear leg</div></div></li>
+        <li class="rx-item"><div class="rx-num">90s</div><div class="rx-info"><div class="rx-name">PIGEON POSE</div><div class="rx-note">Each side · Hips square · Breathe deep · Don't fight it</div></div></li>
+        <li class="rx-item"><div class="rx-num">60s</div><div class="rx-info"><div class="rx-name">CHEST OPENER</div><div class="rx-note">Doorway or floor · Arms at 90° · Feel the pec stretch</div></div></li>
+        <li class="rx-item"><div class="rx-num">60s</div><div class="rx-info"><div class="rx-name">HAMSTRING STRETCH</div><div class="rx-note">Each side · Seated or standing · Foot flexed</div></div></li>
+        <li class="rx-item"><div class="rx-num">10×</div><div class="rx-info"><div class="rx-name">THORACIC ROTATION</div><div class="rx-note">Each side · Hand behind head · Follow your elbow with your eyes</div></div></li>
+        <li class="rx-item"><div class="rx-num">90s</div><div class="rx-info"><div class="rx-name">CHILD'S POSE</div><div class="rx-note">Arms extended · Hips back to heels · Breathe into your lower back</div></div></li>
+        <li class="rx-item"><div class="rx-num">15×</div><div class="rx-info"><div class="rx-name">CAT-COW</div><div class="rx-note">Slow · Inhale on cow, exhale on cat · Mobilize the entire spine</div></div></li>
+      </ul>
+    </div>
+
+    <div class="rest-goal-box">
+      <div class="rest-goal-top">Recovery Goal</div>
+      <div class="rest-goal-main">MOBILITY IS TRAINING</div>
+      <div class="rest-goal-sub">Tight hips and shoulders limit your WODs. 25 min now = better performance Thursday and Friday.</div>
+    </div>
+    <div class="rest-creed"><span>RECOVER</span><span>·</span><span>BREATHE</span><span>·</span><span>REBUILD</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== WOD 2 — BURN (WEDNESDAY) ===== -->
+<section class="wod-section">
+  <div class="wod-card">
+    <div class="wod-day-tag">Wednesday</div>
+    <div class="wod-seq">WOD 02 / 04</div>
+    <div class="wod-name">BURN<em>.</em></div>
+    <div class="wod-theme">Lower Body · Explosive · Metabolic · Cardio</div>
+    <div class="for-time">FOR TIME</div>
+    <ul class="ex-list">
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">JUMP SQUATS</div><div class="ex-note">Controlled landing · Load the descent · Explode up</div></div></li>
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">LUNGES</div><div class="ex-note">Alternating · Knee 2 cm off floor · Each leg counts</div></div></li>
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">MOUNTAIN CLIMBERS</div><div class="ex-note">Each knee = 1 rep · Core locked · Drive the pace</div></div></li>
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">PUSH-UPS</div><div class="ex-note">Chest to floor · No sagging hips · Stay tight</div></div></li>
+      <li class="ex-item"><div class="divider-line"></div></li>
+      <li class="ex-item"><div class="ex-num gold">3 KM</div><div class="ex-info"><div class="ex-name">RUN</div><div class="ex-note">Finisher · Push the pace · Legs are already burning</div></div></li>
+    </ul>
+    <div class="goal-box">
+      <div class="goal-top">Time Target</div>
+      <div class="goal-main">UNDER 40 MIN</div>
+      <div class="goal-sub">W2: under 36 min · W4: under 32 min · Legs on fire? Keep going.</div>
+    </div>
+    <div class="wod-creed"><span>BURN</span><span>·</span><span>EXPLOSIVENESS</span><span>·</span><span>WILLPOWER</span></div>
+  </div>
+</section>
+
+<div class="divider-rest"></div>
+
+<!-- ===== ACTIVE REST 2 — RECHARGE (THURSDAY) ===== -->
+<section class="rest-section">
+  <div class="rest-card">
+    <div class="rest-day-tag">Thursday</div>
+    <div class="rest-seq">Active Recovery 02 / 03</div>
+    <div class="rest-name">RECHARGE<em>.</em></div>
+    <div class="rest-theme">Kegel Protocol · Breathwork · Core Activation · 25 Min</div>
+    <div class="rest-dur">INTERNAL STRENGTH · NO EXCUSES</div>
+
+    <div class="rest-block">
+      <div class="rb-label">Breathwork — 5 Min · Box Breathing</div>
+      <ul class="rx-list">
+        <li class="rx-item"><div class="rx-num">4s</div><div class="rx-info"><div class="rx-name">INHALE</div><div class="rx-note">Through the nose · Fill the belly first, then chest</div></div></li>
+        <li class="rx-item"><div class="rx-num">4s</div><div class="rx-info"><div class="rx-name">HOLD</div><div class="rx-note">Calm · Don't tense · Stay relaxed</div></div></li>
+        <li class="rx-item"><div class="rx-num">4s</div><div class="rx-info"><div class="rx-name">EXHALE</div><div class="rx-note">Through the mouth · Slow and complete</div></div></li>
+        <li class="rx-item"><div class="rx-num">4s</div><div class="rx-info"><div class="rx-name">HOLD EMPTY</div><div class="rx-note">Repeat × 10 rounds total · Full focus here</div></div></li>
+      </ul>
+    </div>
+
+    <div class="kegel-box">
+      <div class="kegel-ttl">Kegel Protocol — 3 Sets Each · Seated or Lying</div>
+      <div class="kegel-set">
+        <div class="ks-num">01</div>
+        <div class="ks-info">
+          <div class="ks-name">FAST KEGELS</div>
+          <div class="ks-note">Squeeze and release quickly · No rest between reps · Focus on the contraction</div>
+          <div class="ks-sets">3 sets × 20 reps · Rest 30s between sets</div>
+        </div>
+      </div>
+      <div class="kegel-set">
+        <div class="ks-num">02</div>
+        <div class="ks-info">
+          <div class="ks-name">SLOW HOLD KEGELS</div>
+          <div class="ks-note">Squeeze hard · Hold 10 seconds · Release fully 10 seconds · No cheating on the release</div>
+          <div class="ks-sets">3 sets × 10 reps · Rest 30s between sets</div>
+        </div>
+      </div>
+      <div class="kegel-set">
+        <div class="ks-num">03</div>
+        <div class="ks-info">
+          <div class="ks-name">ELEVATOR KEGELS</div>
+          <div class="ks-note">Squeeze 25% → hold 5s · 50% → hold 5s · 75% → hold 5s · 100% max → hold 10s · Then release floor by floor back down</div>
+          <div class="ks-sets">3 sets × 5 reps · Rest 45s between sets</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest-block">
+      <div class="rb-label">Core Activation — Finish Strong</div>
+      <ul class="rx-list">
+        <li class="rx-item"><div class="rx-num">3×15</div><div class="rx-info"><div class="rx-name">GLUTE BRIDGE</div><div class="rx-note">Single leg · 1s hold at top · Activate the pelvic floor at the top</div></div></li>
+        <li class="rx-item"><div class="rx-num">3×10</div><div class="rx-info"><div class="rx-name">DEAD BUG</div><div class="rx-note">Each side · Lower back pressed into floor · Slow and controlled</div></div></li>
+        <li class="rx-item"><div class="rx-num">60s</div><div class="rx-info"><div class="rx-name">SUPINE TWIST</div><div class="rx-note">Each side · Shoulder stays on floor · Breathe into the twist</div></div></li>
+      </ul>
+    </div>
+
+    <div class="rest-goal-box">
+      <div class="rest-goal-top">Why This Matters</div>
+      <div class="rest-goal-main">PELVIC FLOOR = POWER BASE</div>
+      <div class="rest-goal-sub">Strong pelvic floor = better core transfer, stronger lifts, better posture. This is not optional — this is training you won't see but will feel everywhere.</div>
+    </div>
+    <div class="rest-creed"><span>INTERNAL</span><span>·</span><span>FOUNDATION</span><span>·</span><span>CONTROL</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== WOD 3 — LONG (FRIDAY) ===== -->
+<section class="wod-section">
+  <div class="wod-card">
+    <div class="wod-day-tag">Friday</div>
+    <div class="wod-seq">WOD 03 / 04</div>
+    <div class="wod-name">LONG<em>.</em></div>
+    <div class="wod-theme">Endurance · Run First · Full Body · Run Finisher</div>
+    <div class="for-time">FOR TIME</div>
+    <ul class="ex-list">
+      <li class="ex-item"><div class="ex-num gold">5 KM</div><div class="ex-info"><div class="ex-name">RUN</div><div class="ex-note">Opening run · Controlled pace · Zone 2</div></div></li>
+      <li class="ex-item"><div class="divider-line"></div></li>
+      <li class="ex-item"><div class="ex-num">30</div><div class="ex-info"><div class="ex-name">PULL-UPS</div><div class="ex-note">Strict reps · Controlled negative · Chin over bar</div></div></li>
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">SQUATS</div><div class="ex-note">Deep · Below parallel · Heels on floor</div></div></li>
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">PUSH-UPS</div><div class="ex-note">Chest to floor · No half reps</div></div></li>
+      <li class="ex-item"><div class="ex-num">30</div><div class="ex-info"><div class="ex-name">BURPEES</div><div class="ex-note">Full jump · Even when it hurts</div></div></li>
+      <li class="ex-item"><div class="divider-line"></div></li>
+      <li class="ex-item"><div class="ex-num gold">2 KM</div><div class="ex-info"><div class="ex-name">RUN FINISHER</div><div class="ex-note">Sprint finish · Everything left in the tank</div></div></li>
+    </ul>
+    <div class="goal-box">
+      <div class="goal-top">Time Target</div>
+      <div class="goal-main">UNDER 60 MIN</div>
+      <div class="goal-sub">W2: under 55 min · W4: under 50 min · Hardest WOD of the week.</div>
+    </div>
+    <div class="wod-creed"><span>ENDURANCE</span><span>·</span><span>BREATHE</span><span>·</span><span>PUSH FURTHER</span></div>
+  </div>
+</section>
+
+<div class="divider-rest"></div>
+
+<!-- ===== ACTIVE REST 3 — MOVE (SATURDAY) ===== -->
+<section class="rest-section">
+  <div class="rest-card">
+    <div class="rest-day-tag">Saturday</div>
+    <div class="rest-seq">Active Recovery 03 / 03</div>
+    <div class="rest-name">MOVE<em>.</em></div>
+    <div class="rest-theme">Active Walk · Steps Goal · Post-Walk Stretch · 45–60 Min</div>
+    <div class="rest-dur">WALK · MOVE · RECOVER</div>
+
+    <div class="steps-box">
+      <div class="steps-big">10K</div>
+      <div class="steps-info">
+        <div class="steps-label">Steps Target</div>
+        <div class="steps-desc">Outdoor walk. Fresh air. No pace target — just move. Minimum 45 minutes of continuous walking. W3–W4 target: 12,000 steps. This is active recovery, not training — stay below 65% heart rate the entire time.</div>
+      </div>
+    </div>
+
+    <div class="rest-block">
+      <div class="rb-label">Post-Walk Stretch — 15 Min · Hold Each Position</div>
+      <div class="stretch-grid">
+        <div class="stretch-item">
+          <div class="si-name">STANDING QUAD</div>
+          <div class="si-note">45s each leg · Wall for balance</div>
+        </div>
+        <div class="stretch-item">
+          <div class="si-name">HIP FLEXOR</div>
+          <div class="si-note">45s each · Kneeling lunge · Squeeze glute</div>
+        </div>
+        <div class="stretch-item">
+          <div class="si-name">CALF STRETCH</div>
+          <div class="si-note">45s each · Foot against wall · Heel on floor</div>
+        </div>
+        <div class="stretch-item">
+          <div class="si-name">SHOULDER CROSS</div>
+          <div class="si-note">30s each arm · Pull gently · Don't force it</div>
+        </div>
+        <div class="stretch-item">
+          <div class="si-name">SEATED FORWARD FOLD</div>
+          <div class="si-note">60s · Reach for toes · Breathe deep</div>
+        </div>
+        <div class="stretch-item">
+          <div class="si-name">NECK ROLLS</div>
+          <div class="si-note">Slow · 5 each direction · Release tension</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rest-goal-box">
+      <div class="rest-goal-top">Saturday Goal</div>
+      <div class="rest-goal-main">KEEP THE BLOOD MOVING</div>
+      <div class="rest-goal-sub">Low-intensity movement accelerates recovery. Walking flushes out waste, reduces soreness, and keeps the metabolism active. Tomorrow is MENTAL day — show up ready.</div>
+    </div>
+    <div class="rest-creed"><span>MOVE</span><span>·</span><span>RECOVER</span><span>·</span><span>PREPARE</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== WOD 4 — MENTAL (SUNDAY) ===== -->
+<section class="wod-section" style="background:linear-gradient(180deg,#060606 0%,#0d0500 100%);">
+  <div class="wod-card">
+    <div class="wod-day-tag">Sunday</div>
+    <div class="wod-seq">WOD 04 / 04</div>
+    <div class="wod-name">MENTAL<em>.</em></div>
+    <div class="wod-theme">Max Effort · All Systems · No Mercy · No Time Cap</div>
+    <div class="for-time">FOR TIME — NO LIMIT</div>
+    <ul class="ex-list">
+      <li class="ex-item"><div class="ex-num">100</div><div class="ex-info"><div class="ex-name">PUSH-UPS</div><div class="ex-note">Sets of 10 · Max 15s rest between sets · Chest to floor every rep</div></div></li>
+      <li class="ex-item"><div class="ex-num">100</div><div class="ex-info"><div class="ex-name">SQUATS</div><div class="ex-note">Deep · Explosive · No bouncing at the bottom</div></div></li>
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">PULL-UPS</div><div class="ex-note">Strict · If you can't string them, singles with 10s rest</div></div></li>
+      <li class="ex-item"><div class="ex-num">50</div><div class="ex-info"><div class="ex-name">BURPEES</div><div class="ex-note">Full jump every rep · No short cuts</div></div></li>
+      <li class="ex-item"><div class="divider-line"></div></li>
+      <li class="ex-item"><div class="ex-num gold">5 KM</div><div class="ex-info"><div class="ex-name">RUN</div><div class="ex-note">Full effort · You finish or you finish. No other option.</div></div></li>
+    </ul>
+    <div class="goal-box" style="border-color:rgba(184,146,46,.45);background:rgba(184,146,46,.07);">
+      <div class="goal-top">This is not about time.</div>
+      <div class="goal-main">YOU FINISH.</div>
+      <div class="goal-sub">That is the only objective of this day. Finish. Whatever it takes.</div>
+    </div>
+    <div class="wod-creed"><span>DISCIPLINE</span><span>·</span><span>ENDURANCE</span><span>·</span><span>STRENGTH</span><span>·</span><span>MENTAL</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===== RULES ===== -->
+<section class="rules">
+  <div class="rules-inner">
+    <div class="rules-label">Program Rules</div>
+    <div class="rule-item">
+      <div class="rule-n">01</div>
+      <div class="rule-txt"><strong>No rep substitutions.</strong> 40 pull-ups means 40 pull-ups. If you can't do strict pull-ups, do negatives or assisted — but count every rep honestly.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-n">02</div>
+      <div class="rule-txt"><strong>Log every WOD time.</strong> Beat your previous week's time. If you don't beat your time, you haven't progressed. Log it or it didn't happen.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-n">03</div>
+      <div class="rule-txt"><strong>Rest is controlled.</strong> WOD 1–3: maximum 30 seconds rest between exercises. WOD 4 MENTAL: 15 seconds max. You count your rest — not the program.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-n">04</div>
+      <div class="rule-txt"><strong>Week 2: +10 reps on everything.</strong> Program says 40? You do 50. Program says 50? You do 60. Week 2 is when the real base gets built.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-n">05</div>
+      <div class="rule-txt"><strong>Active recovery days are mandatory.</strong> Tuesday mobility, Thursday kegels, Saturday walk — these are not optional. Recovery days are what make WOD days possible.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-n">06</div>
+      <div class="rule-txt"><strong>MENTAL Sunday cannot be skipped.</strong> It can be moved to any other day but it cannot be cancelled. This is the non-negotiable rule of this program.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-n">07</div>
+      <div class="rule-txt"><strong>Nutrition.</strong> This program burns fat and builds conditioning. Eat clean. Protein every meal. Hydration: 3–4L per day. Don't out-train a bad diet.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Goats Team · <span>Built 4/4</span> · 4 WOD Days · 3 Active Recovery Days · 4 Weeks · Discipline · Endurance · Strength · Mental</p>
+</footer>
+</body>
+</html>
